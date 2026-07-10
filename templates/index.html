@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>READMEForge</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+
+<h1>READMEForge</h1>
+
+<form method="POST">
+
+<input type="text" name="name" placeholder="Your Name" required>
+
+<textarea name="bio" placeholder="Short Bio"></textarea>
+
+<input type="text" name="skills"
+placeholder="Python, Flask, HTML, CSS">
+
+<input type="text" name="projects"
+placeholder="Portfolio, Weather App">
+
+<input type="text" name="github"
+placeholder="GitHub URL">
+
+<input type="text" name="linkedin"
+placeholder="LinkedIn URL">
+
+<button type="submit">Generate README</button>
+
+</form>
+
+{% if generated %}
+
+<h2>Preview</h2>
+
+<textarea rows="25" cols="100">{{ generated }}</textarea>
+
+<form action="/download" method="POST">
+
+<input type="hidden"
+name="generated"
+value="{{ generated }}">
+
+<button type="submit">
+
+Download README
+
+</button>
+
+</form>
+
+{% endif %}
+
+</body>
+
+</html>
